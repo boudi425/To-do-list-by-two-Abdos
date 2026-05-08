@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="waguri-layer" aria-label="Waguri Kaoruko decorative pictures">
+      <img class="waguri-pic pic-1" src="./images/waguri 1 (1).jpg" alt="Waguri Kaoruko decorative image 1">
+      <img class="waguri-pic pic-2" src="./images/waguri 1 (2).jpg" alt="Waguri Kaoruko decorative image 2">
+      <img class="waguri-pic pic-3" src="./images/waguri 1 (3).jpg" alt="Waguri Kaoruko decorative image 3">
+      <img class="waguri-pic pic-4" src="./images/waguri 1 (4).jpg" alt="Waguri Kaoruko decorative image 4">
+      <img class="waguri-pic pic-5" src="./images/waguri 1 (5).jpg" alt="Waguri Kaoruko decorative image 5">
+      <img class="waguri-pic pic-6" src="./images/waguri 1 (6).jpg" alt="Waguri Kaoruko decorative image 6">
+    </section>
+
+    <section class="todo-container" aria-labelledby="page-title">
+      <h1 id="page-title" class="page-title">My Tasks</h1>
+      <p class="page-subtitle">Stay organized with a calm, pastel workspace.</p>
+
+      <section class="composer" aria-label="Add a new task">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="input-wrap">
+            <label class="sr-only" for="task-input">Task name</label>
+            <input
+              id="task-input"
+              class="task-input"
+              type="text"
+              name="taskName"
+              placeholder="What needs to be done?"
+              autocomplete="off"
+              required
+            >
+            <p id="input-hint" class="input-hint" aria-live="polite"></p>
+          </div>
+          <button id="add-task-btn" class="btn-add" type="submit">Add Task</button>
+        </form>
+      </section>
+
+      <p id="error-banner" class="error-banner hidden" role="status" aria-live="polite"></p>
+
+      <section class="tasks-section" aria-label="Tasks list">
+        <p id="empty-state" class="empty-state">Nothing here yet. Add your first task!</p>
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

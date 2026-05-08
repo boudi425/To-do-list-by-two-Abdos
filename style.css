@@ -1,0 +1,386 @@
+:root {
+  --bg: #FFFDF9;
+  --surface: #FFFFFF;
+  --accent: #8B5CF6;
+  --danger: #EF4444;
+  --text: #1F2937;
+  --muted: #9AA3B2;
+  --border: #E9E6F7;
+  --shadow: 0 16px 36px rgba(139, 92, 246, 0.12);
+  --radius: 8px;
+  --space-card-y: 14px;
+  --space-card-x: 18px;
+  --gap-cards: 8px;
+  --title-size: 24px;
+  --body-size: 16px;
+  --secondary-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at top left, #FDF4FF 0%, #FFFDF9 42%, #FFF7ED 100%);
+  color: var(--text);
+  font-size: var(--body-size);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: 36px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-container {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 26px 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid #F1ECFF;
+  position: relative;
+  z-index: 2;
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  margin: 8px 0 18px;
+  color: var(--muted);
+  font-size: var(--secondary-size);
+}
+
+.waguri-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.waguri-pic {
+  position: absolute;
+  border-radius: 16px;
+  object-fit: cover;
+  filter: saturate(1.05);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.pic-1 {
+  width: 170px;
+  height: 230px;
+  top: 28px;
+  left: 24px;
+  transform: rotate(-8deg);
+  opacity: 0.44;
+}
+
+.pic-2 {
+  width: 138px;
+  height: 138px;
+  top: 90px;
+  right: 34px;
+  transform: rotate(9deg);
+  opacity: 0.43;
+}
+
+.pic-3 {
+  width: 130px;
+  height: 178px;
+  top: 320px;
+  left: 52px;
+  transform: rotate(6deg);
+  opacity: 0.35;
+}
+
+.pic-4 {
+  width: 145px;
+  height: 145px;
+  top: 370px;
+  right: 46px;
+  transform: rotate(-7deg);
+  opacity: 0.38;
+}
+
+.pic-5 {
+  width: 170px;
+  height: 122px;
+  bottom: 42px;
+  left: 26px;
+  transform: rotate(5deg);
+  opacity: 0.34;
+}
+
+.pic-6 {
+  width: 154px;
+  height: 208px;
+  bottom: 30px;
+  right: 22px;
+  transform: rotate(-10deg);
+  opacity: 0.36;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.input-wrap {
+  width: 100%;
+}
+
+.task-input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.task-input::placeholder {
+  color: var(--muted);
+}
+
+.task-input:hover {
+  border-color: #DDD6FE;
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+.btn-add {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.btn-add:hover {
+  background: #7C3AED;
+}
+
+.btn-add:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+}
+
+.btn-add:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.input-hint {
+  margin: 6px 0 0;
+  min-height: 18px;
+  font-size: var(--secondary-size);
+  color: var(--danger);
+}
+
+.error-banner {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: var(--secondary-size);
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
+.hidden {
+  display: none;
+}
+
+.tasks-section {
+  margin-top: 8px;
+}
+
+.empty-state {
+  margin: 8px 0 0;
+  font-size: var(--secondary-size);
+  color: var(--muted);
+  text-align: center;
+  padding: 16px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: #FCFCFC;
+}
+
+.task-list {
+  display: grid;
+  gap: var(--gap-cards);
+}
+
+.task-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-card-y) var(--space-card-x);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: fadeInTask 150ms ease;
+  transition: opacity 150ms ease, transform 150ms ease, max-height 220ms ease, margin 220ms ease, padding 220ms ease;
+  max-height: 96px;
+  overflow: hidden;
+}
+
+.task-checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.task-checkbox::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: scale(0);
+  transition: transform 150ms ease;
+  box-shadow: inset 1em 1em var(--surface);
+  clip-path: polygon(14% 44%, 0 65%, 43% 100%, 100% 16%, 80% 0, 43% 62%);
+}
+
+.task-checkbox:hover {
+  border-color: #7C3AED;
+}
+
+.task-checkbox:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 1px;
+}
+
+.task-checkbox:checked {
+  background: var(--accent);
+}
+
+.task-checkbox:checked::after {
+  transform: scale(1);
+}
+
+.task-name {
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: 1.35;
+  color: var(--text);
+  word-break: break-word;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.task-completed .task-name {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.btn-delete {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--danger);
+  padding: 6px 8px;
+  line-height: 1;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.btn-delete:hover {
+  background: #FEE2E2;
+}
+
+.btn-delete:focus-visible {
+  outline: 3px solid rgba(239, 68, 68, 0.25);
+  outline-offset: 2px;
+}
+
+.task-card.is-deleting {
+  opacity: 0;
+  transform: translateY(-4px);
+  max-height: 0;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fadeInTask {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .todo-container {
+    padding: 20px 14px;
+  }
+
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-add {
+    width: 100%;
+  }
+
+  .waguri-pic {
+    opacity: 0.24;
+  }
+
+  .pic-3,
+  .pic-5,
+  .pic-6 {
+    display: none;
+  }
+}
