@@ -1,0 +1,27 @@
+{
+  "name": "to-do-list-by-two-abdos",
+  "version": "1.0.0",
+  "description": "To do list by Two abdos",
+  "homepage": "https://github.com/boudi425/To-do-list-by-two-Abdos#readme",
+  "bugs": {
+    "url": "https://github.com/boudi425/To-do-list-by-two-Abdos/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boudi425/To-do-list-by-two-Abdos.git"
+  },
+  "license": "ISC",
+  "author": "Boudi",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {}
+}
