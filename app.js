@@ -1,4 +1,4 @@
-const BASE_URL = "https://localhost:8000";
+const BASE_URL = "http://localhost:8000";
 
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
@@ -97,7 +97,7 @@ function renderTask(taskObj) {
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
   checkbox.className = "task-checkbox";
-  checkbox.checked = Boolean(taskObj.Completed);
+  checkbox.checked = taskObj.Completed == 1;
   checkbox.setAttribute("aria-label", `Mark "${taskObj.Name}" as completed`);
 
   const title = document.createElement("p");
@@ -150,7 +150,8 @@ function renderTask(taskObj) {
 async function loadTasks() {
   clearError();
   try {
-    const tasks = await request("/Tasks", "GET");
+    const { tasks } = await request("/Tasks", "GET");
+    console.log("Loaded tasks:", tasks);
     taskList.innerHTML = "";
     tasks.forEach((taskObj) => {
       taskList.appendChild(renderTask(taskObj));
@@ -166,11 +167,11 @@ async function addTask(name) {
 }
 
 async function deleteTask(id) {
-  return request("/Delete", "DELETE", undefined, { Id: id });
+  return request("/Delete", "DELETE", { Id: id });
 }
 
 async function markCompleted(id) {
-  return request("/MarkCompleted", "PATCH", undefined, { Id: id });
+  return request("/MarkCompleted", "PATCH", { Id: id });
 }
 
 function removeTaskFromDom(taskCard) {

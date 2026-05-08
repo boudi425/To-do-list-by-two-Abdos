@@ -6,7 +6,7 @@ const app = express();
 import router from "./routes/task.js";
 app.use(cors());
 app.use(express.json());
-app.use("/tasks", router);
+app.use("/", router);
 
 
 app.listen(PORT, () => {
